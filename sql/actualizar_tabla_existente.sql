@@ -1,0 +1,13 @@
+-- USA ESTE ARCHIVO SOLAMENTE SI YA TENIAS LA TABLA personal
+-- ANTIGUA con codigo, nombre y edad.
+-- Ejecuta cada ALTER una sola vez. Si una columna ya existe, no la repitas.
+
+USE base01;
+
+ALTER TABLE personal ADD COLUMN ciudad VARCHAR(80) NOT NULL DEFAULT '';
+ALTER TABLE personal ADD COLUMN telefono VARCHAR(25) NOT NULL DEFAULT '';
+ALTER TABLE personal ADD COLUMN sexo VARCHAR(20) NOT NULL DEFAULT '';
+ALTER TABLE personal ADD COLUMN email VARCHAR(120) NOT NULL DEFAULT '';
+ALTER TABLE personal ADD COLUMN fechanac DATE NULL;
+ALTER TABLE personal ADD COLUMN salario DECIMAL(10,2) NOT NULL DEFAULT 0.00;
+ALTER TABLE personal ADD COLUMN profesion VARCHAR(100) NOT NULL DEFAULT '';

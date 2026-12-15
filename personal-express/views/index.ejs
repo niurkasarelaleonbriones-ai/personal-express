@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de personal</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 1000px; margin: 60px auto; padding: 0 16px; }
+    label { display: block; margin-top: 12px; }
+    input, select { width: 100%; padding: 8px; box-sizing: border-box; }
+    button { margin-top: 16px; padding: 10px 16px; cursor: pointer; }
+    .error { margin-top: 20px; color: #c0392b; }
+    .ok { margin-top: 20px; color: #1e7f5c; font-weight: bold; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #f0f0f0; }
+    .campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 16px; }
+    .tabla { overflow-x: auto; }
+    h2 { margin-top: 36px; }
+    .vacio { color: #555; }
+  </style>
+</head>
+<body>
+  <h1>Registro de personal</h1>
+
+  <form method="POST" action="/guardar">
+    <div class="campos">
+      <label>Nombre<input type="text" name="nombre" value="<%= datos.nombre %>" required></label>
+      <label>Edad<input type="number" name="edad" value="<%= datos.edad %>" required></label>
+      <label>Ciudad<input type="text" name="ciudad" value="<%= datos.ciudad %>" required></label>
+      <label>Teléfono<input type="tel" name="telefono" value="<%= datos.telefono %>" required></label>
+      <label>Sexo<select name="sexo" required><option value="">Seleccione</option>
+        <% ["F", "M"].forEach(function (s) { %><option <%= datos.sexo === s ? "selected" : "" %>><%= s %></option><% }); %>
+      </select></label>
+      <label>Email<input type="email" name="email" value="<%= datos.email %>" required></label>
+      <label>Fecha de nacimiento<input type="date" name="fechanac" value="<%= datos.fechanac %>" required></label>
+      <label>Salario<input type="number" name="salario" value="<%= datos.salario %>" step="0.01" required></label>
+      <label>Profesión<input type="text" name="profesion" value="<%= datos.profesion %>" required></label>
+    </div>
+    <button type="submit">Guardar</button>
+  </form>
+
+  <% if (error) { %>
+    <p class="error"><%= error %></p>
+  <% } %>
+
+  <% if (guardado) { %>
+    <p class="ok">¡Guardado en la base de datos!</p>
+  <% } %>
+
+  <h2>Personas guardadas</h2>
+
+  <% if (personas.length === 0) { %>
+    <p class="vacio">Todavía no hay personas guardadas.</p>
+  <% } else { %>
+    <div class="tabla"><table>
+      <thead>
+        <tr><th>Código</th><th>Nombre</th><th>Edad</th><th>Ciudad</th><th>Teléfono</th><th>Sexo</th><th>Email</th><th>Fecha nac.</th><th>Salario</th><th>Profesión</th></tr>
+      </thead>
+      <tbody>
+        <% personas.forEach(function (p) { %>
+          <tr><% Object.values(p).forEach(function (v) { %><td><%= v %></td><% }); %></tr>
+        <% }); %>
+      </tbody>
+    </table></div>
+  <% } %>
+</body>
+</html>
