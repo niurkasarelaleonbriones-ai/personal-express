@@ -11,7 +11,8 @@ const pool = mysql.createPool({
   password: process.env.DB_PASSWORD || "",
   database: process.env.DB_NAME || "base01",
   waitForConnections: true,
-  connectionLimit: 10
+  connectionLimit: 10,
+  ssl: process.env.DB_HOST && process.env.DB_HOST.includes("tidbcloud") ? { minVersion: "TLSv1.2", rejectUnauthorized: true } : undefined
 });
 
 module.exports = pool;
