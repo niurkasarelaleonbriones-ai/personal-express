@@ -8,7 +8,7 @@ const pool = mysql.createPool({
   host: "fi7.bot-hosting.cloud",
   port: process.env.DB_PORT || 3306,
   user: process.env.DB_USER || "root",
-  password: process.env.DB_PASSWORD || "Sarela23",
+  password: process.env.DB_PASSWORD || "sarela23",
   database: process.env.DB_NAME || "base01",
   waitForConnections: true,
   connectionLimit: 10,
